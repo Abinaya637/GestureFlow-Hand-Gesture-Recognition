@@ -1,0 +1,14 @@
+# merge_gestures.py
+import pandas as pd
+import glob
+
+# Read all *_data.csv files
+files = glob.glob("*_data.csv")
+df_list = [pd.read_csv(f) for f in files]
+
+# Merge into one dataframe
+merged = pd.concat(df_list, ignore_index=True)
+
+# Save as one dataset
+merged.to_csv("all_gestures.csv", index=False)
+print(f"Merged {len(files)} CSVs into all_gestures.csv")
